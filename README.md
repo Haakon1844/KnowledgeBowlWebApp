@@ -1,15 +1,12 @@
 # Knowledge Bowl Practice Quiz
 
-A free, static web app for practicing Knowledge Bowl written-round questions. No accounts, no server.
+A free, static web app for practicing Knowledge Bowl written-round questions.
 
 ## Run it
-- **Online:** enable GitHub Pages (below) and share the link.
+
 - **On your computer:** `python launch.py` (needs Python 3). It opens http://localhost:8000/index.html.
   Opening `index.html` by double-click will not work, because the browser blocks loading `questions.json` from a file.
 
-## Host it free with GitHub Pages
-Repo **Settings → Pages → Build and deployment → Source: Deploy from a branch → Branch: `main`, folder `/ (root)` → Save.**
-After a minute the site is at `https://<your-username>.github.io/KnowledgeBowlWebApp/`.
 
 ## Files
 | File | Purpose |
