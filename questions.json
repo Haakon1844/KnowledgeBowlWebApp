@@ -1570,5 +1570,125 @@
    "Jimmy Carter",
    "Woodrow Wilson"
   ]
+ },
+ {
+  "id": "culture-001",
+  "group": "Culture",
+  "category": "Beer",
+  "question": "What chemical compound, primarily produced during the Maillard reaction in the kiln, gives dark beers like stouts and porters their characteristic roasted flavor and dark color?",
+  "options": [
+   "Melanoidins",
+   "Alpha-acids",
+   "Diacetyl",
+   "Anthocyanins"
+  ]
+ },
+ {
+  "id": "culture-002",
+  "group": "Culture",
+  "category": "Beer",
+  "question": "What is the name of the traditional German beer style originating from Cologne, which is fermented with ale yeast at warm temperatures but then conditioned at cold temperatures like a lager?",
+  "options": [
+   "Kolsch",
+   "Pilsner",
+   "Doppelbock",
+   "Weizenbock"
+  ]
+ },
+ {
+  "id": "culture-003",
+  "group": "Culture",
+  "category": "Beer",
+  "question": "Which specific hop variety, developed in the Yakima Valley, is famous for its distinct citrus, pine, and tropical fruit aroma and serves as a cornerstone of the American IPA style?",
+  "options": [
+   "Simcoe",
+   "Cascade",
+   "Saaz",
+   "Hallertau"
+  ]
+ },
+ {
+  "id": "culture-004",
+  "group": "Culture",
+  "category": "Beer",
+  "question": "What brewing term describes the process of aging beer in wooden vessels—often previously used to age wine, whiskey, or sherry—to impart complex flavors and micro-oxygenation?",
+  "options": [
+   "Barrel aging",
+   "Krausening",
+   "Puncheon lagering",
+   "Cask conditioning"
+  ]
+ },
+ {
+  "id": "culture-005",
+  "group": "Culture",
+  "category": "Beer",
+  "question": "Which historic beer style from Düsseldorf is characterized by its copper-red color, clean bitter finish, and use of top-fermenting ale yeast combined with cold aging?",
+  "options": [
+   "Altbier",
+   "Schwarzbier",
+   "Helles",
+   "Gose"
+  ]
+ },
+ {
+  "id": "culture-006",
+  "group": "Culture",
+  "category": "Beer",
+  "question": "What off-flavor in beer, often described as having the aroma of butter or buttered popcorn, is a byproduct of yeast fermentation?",
+  "options": [
+   "Diacetyl",
+   "Isovaleric acid",
+   "Acetaldehyde",
+   "Dimethyl sulfide"
+  ]
+ },
+ {
+  "id": "culture-007",
+  "group": "Culture",
+  "category": "Beer",
+  "question": "What is the traditional German sour wheat beer style that is typically brewed with coriander and sea salt?",
+  "options": [
+   "Gose",
+   "Berliner Weisse",
+   "Lambic",
+   "Flanders Red Ale"
+  ]
+ },
+ {
+  "id": "culture-008",
+  "group": "Culture",
+  "category": "Beer",
+  "question": "In the Reinheitsgebot, the historic German purity law originally enacted in 1516, what were the only three permitted ingredients for brewing beer?",
+  "options": [
+   "Water, barley, and hops",
+   "Water, wheat, and yeast",
+   "Barley, hops, and yeast",
+   "Water, malted grains, and honey"
+  ]
+ },
+ {
+  "id": "culture-009",
+  "group": "Culture",
+  "category": "Beer",
+  "question": "What is the name of the brewery vessel where crushed malted grains are steeped in hot water to convert their starches into fermentable sugars?",
+  "options": [
+   "Mash tun",
+   "Brew kettle",
+   "Fermenter",
+   "Brite tank"
+  ]
+ },
+ {
+  "id": "culture-010",
+  "group": "Culture",
+  "category": "Beer",
+  "question": "Which Belgian abbey beer style is typically the strongest and darkest produced by Trappist breweries, featuring rich notes of dark fruit, caramel, and spices?",
+  "options": [
+   "Quadrupel",
+   "Dubbel",
+   "Tripel",
+   "Enkel"
+  ]
  }
 ]
