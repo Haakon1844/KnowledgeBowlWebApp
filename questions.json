@@ -1378,5 +1378,197 @@
    "Zeroth law of thermodynamics",
    "Third law of thermodynamics"
   ]
+ },
+ {
+  "id": "history-001",
+  "group": "History",
+  "category": "History",
+  "question": "Which U.S. president was the only one to serve two non-consecutive terms in office?",
+  "options": [
+   "Grover Cleveland",
+   "Benjamin Harrison",
+   "Ulysses S. Grant",
+   "Andrew Jackson"
+  ]
+ },
+ {
+  "id": "history-002",
+  "group": "History",
+  "category": "History",
+  "question": "Who was the only U.S. president to resign from office?",
+  "options": [
+   "Richard Nixon",
+   "Andrew Johnson",
+   "Bill Clinton",
+   "Warren G. Harding"
+  ]
+ },
+ {
+  "id": "history-003",
+  "group": "History",
+  "category": "History",
+  "question": "Which U.S. president authorized the use of the atomic bomb against Japan during World War II?",
+  "options": [
+   "Harry S. Truman",
+   "Franklin D. Roosevelt",
+   "Dwight D. Eisenhower",
+   "Woodrow Wilson"
+  ]
+ },
+ {
+  "id": "history-004",
+  "group": "History",
+  "category": "History",
+  "question": "Who was the first U.S. president to be impeached?",
+  "options": [
+   "Andrew Johnson",
+   "Richard Nixon",
+   "Bill Clinton",
+   "Donald Trump"
+  ]
+ },
+ {
+  "id": "history-005",
+  "group": "History",
+  "category": "History",
+  "question": "Which U.S. president signed the Civil Rights Act of 1964 into law?",
+  "options": [
+   "Lyndon B. Johnson",
+   "John F. Kennedy",
+   "Dwight D. Eisenhower",
+   "Harry S. Truman"
+  ]
+ },
+ {
+  "id": "history-006",
+  "group": "History",
+  "category": "History",
+  "question": "Who was the youngest person ever to assume the presidency of the United States?",
+  "options": [
+   "Theodore Roosevelt",
+   "John F. Kennedy",
+   "Bill Clinton",
+   "Barack Obama"
+  ]
+ },
+ {
+  "id": "history-007",
+  "group": "History",
+  "category": "History",
+  "question": "Which U.S. president served the shortest term in office, dying just 31 days after his inauguration?",
+  "options": [
+   "William Henry Harrison",
+   "James A. Garfield",
+   "Zachary Taylor",
+   "Warren G. Harding"
+  ]
+ },
+ {
+  "id": "history-008",
+  "group": "History",
+  "category": "History",
+  "question": "Which U.S. president was responsible for the purchase of the Louisiana Territory from France in 1803?",
+  "options": [
+   "Thomas Jefferson",
+   "James Monroe",
+   "James Madison",
+   "John Adams"
+  ]
+ },
+ {
+  "id": "history-009",
+  "group": "History",
+  "category": "History",
+  "question": "Who was the primary author of the Declaration of Independence and later served as the third U.S. president?",
+  "options": [
+   "Thomas Jefferson",
+   "George Washington",
+   "John Adams",
+   "James Madison"
+  ]
+ },
+ {
+  "id": "history-010",
+  "group": "History",
+  "category": "History",
+  "question": "Which U.S. president issued the Emancipation Proclamation during the American Civil War?",
+  "options": [
+   "Abraham Lincoln",
+   "Ulysses S. Grant",
+   "James Buchanan",
+   "Andrew Johnson"
+  ]
+ },
+ {
+  "id": "history-011",
+  "group": "History",
+  "category": "History",
+  "question": "Which U.S. president presided over the United States during most of the War of 1812?",
+  "options": [
+   "James Madison",
+   "James Monroe",
+   "Thomas Jefferson",
+   "John Quincy Adams"
+  ]
+ },
+ {
+  "id": "history-012",
+  "group": "History",
+  "category": "History",
+  "question": "Which U.S. president announced the foreign policy doctrine known as the Monroe Doctrine?",
+  "options": [
+   "James Monroe",
+   "James Madison",
+   "John Quincy Adams",
+   "Andrew Jackson"
+  ]
+ },
+ {
+  "id": "history-013",
+  "group": "History",
+  "category": "History",
+  "question": "Which U.S. president was in office during the acquisition of the Gadsden Purchase and the height of the California Gold Rush?",
+  "options": [
+   "Millard Fillmore",
+   "James K. Polk",
+   "Franklin Pierce",
+   "Zachary Taylor"
+  ]
+ },
+ {
+  "id": "history-014",
+  "group": "History",
+  "category": "History",
+  "question": "Which U.S. president implemented the New Deal programs to combat the Great Depression?",
+  "options": [
+   "Franklin D. Roosevelt",
+   "Herbert Hoover",
+   "Harry S. Truman",
+   "Calvin Coolidge"
+  ]
+ },
+ {
+  "id": "history-015",
+  "group": "History",
+  "category": "History",
+  "question": "Which U.S. president was sworn into office aboard Air Force One following the assassination of John F. Kennedy?",
+  "options": [
+   "Lyndon B. Johnson",
+   "Richard Nixon",
+   "Gerald Ford",
+   "Dwight D. Eisenhower"
+  ]
+ },
+ {
+  "id": "history-016",
+  "group": "History",
+  "category": "History",
+  "question": "Which U.S. president was awarded the Nobel Peace Prize in 2009?",
+  "options": [
+   "Barack Obama",
+   "Bill Clinton",
+   "Jimmy Carter",
+   "Woodrow Wilson"
+  ]
  }
 ]
