@@ -64,19 +64,39 @@ def parse_array(text):
         return []
 
 
-def clean(it, seen, fallback_category):
-    """Validate one question dict. Returns a normalized dict, or None if it is unusable or a duplicate."""
+def norm(s):
+    return re.sub(r"\W+", " ", str(s).lower()).strip()
+
+
+def pick_examples(existing, per_group=2, cap=12):
+    """Random style examples, a few from every set, shuffled."""
+    by = {}
+    for q in existing:
+        by.setdefault(q["group"], []).append(q)
+    picks = [q for qs in by.values() for q in random.sample(qs, min(per_group, len(qs)))]
+    random.shuffle(picks)
+    return "\n".join(f"- {q['question']} | correct: {q['options'][0]} | wrong: {'; '.join(q['options'][1:])}"
+                     for q in picks[:cap])
+
+
+def avoid_list(existing, n=60):
+    return "\n".join(f"- {q['question']} (answer: {q['options'][0]})" for q in existing[-n:])
+
+
+def clean(it, seen, fallback_category, seen_ans):
+    """Validate one question dict. Returns a normalized dict, or None if it is unusable or a duplicate
+    (same question text, or same correct answer as an existing question)."""
     if not isinstance(it, dict):
         return None
     opts = [str(o).strip() for o in it.get("options", [])]
     q = str(it.get("question", "")).strip()
-    if len(opts) != 4 or len(set(o.lower() for o in opts)) != 4 or not all(opts) or not q or q.lower() in seen:
+    if len(opts) != 4 or len(set(o.lower() for o in opts)) != 4 or not all(opts) or not q or q.lower() in seen or norm(opts[0]) in seen_ans:
         return None
     return {"category": str(it.get("category") or fallback_category).strip(), "question": q, "options": opts}
 
 
 # ---------- pass 2: fact-check ----------
-def verify(items, group, topic, avoid):
+def verify(items, group, topic, avoid, examples):
     """Ask the model to independently check each question. Returns {index: verdict dict}."""
     listing = "\n\n".join(
         f"n={i}\nQuestion: {it['question']}\nA) {it['options'][0]}  (claimed correct)\nB) {it['options'][1]}\nC) {it['options'][2]}\nD) {it['options'][3]}"
@@ -92,6 +112,9 @@ For each question:
    - "fixed": a small edit to the question or options repairs it.
    - "replace": broken beyond repair. Write a brand-new question for the same set using only facts you are certain of, different from these and from the existing questions below.
 For "fixed" and "replace", return the full corrected question with the correct answer as the FIRST of exactly 4 options. If you are not certain of a fact, do not use it.
+
+Style examples (match this difficulty and format when writing fixes or replacements):
+{examples}
 
 Existing questions to avoid duplicating:
 {avoid}
@@ -109,7 +132,7 @@ Include category, question and options only when the verdict is "fixed" or "repl
     return out
 
 
-def check_all(items, group, topic, avoid, seen):
+def check_all(items, group, topic, avoid, examples, seen, seen_ans):
     """Run up to MAX_ROUNDS fact-check rounds. Returns (verified items, number dropped)."""
     final, todo = [], items
     stats = {"ok": 0, "fixed": 0, "replaced": 0}
@@ -117,7 +140,7 @@ def check_all(items, group, topic, avoid, seen):
         if not todo:
             break
         print(f"Pass 2, round {rnd}: checking {len(todo)} question(s)...")
-        verdicts = verify(todo, group, topic, avoid)
+        verdicts = verify(todo, group, topic, avoid, examples)
         next_todo = []
         for i, it in enumerate(todo):
             v = verdicts.get(i)
@@ -127,9 +150,11 @@ def check_all(items, group, topic, avoid, seen):
                 stats["ok"] += 1
             elif kind in ("fixed", "replace"):
                 seen.discard(it["question"].lower())          # a fixed question may keep its old wording
-                new = clean(v, seen, it["category"])
+                seen_ans.discard(norm(it["options"][0]))
+                new = clean(v, seen, it["category"], seen_ans)
                 if new:
                     seen.add(new["question"].lower())
+                    seen_ans.add(norm(new["options"][0]))
                     next_todo.append(new)                       # corrected questions get checked again
                     stats["fixed" if kind == "fixed" else "replaced"] += 1
                     print(f"  {kind}: {it['question'][:70]}... ({v.get('reason', 'no reason given')})")
@@ -147,33 +172,33 @@ def check_all(items, group, topic, avoid, seen):
 # ---------- pass 1: write ----------
 def generate(group, count, topic, do_check=True):
     existing = load(QFILE) + load(PFILE)
-    same = [q for q in existing if q["group"].lower() == group.lower()] or existing
-    examples = "\n".join(f"- {q['question']} | correct: {q['options'][0]} | wrong: {'; '.join(q['options'][1:])}"
-                         for q in random.sample(same, min(6, len(same))))
-    avoid = "\n".join("- " + q["question"] for q in existing[-60:])
+    examples = pick_examples(existing)
+    avoid = avoid_list(existing)
     prompt = f"""You write practice questions for a U.S. academic Knowledge Bowl written round: specific, factual, high-school level and up.
 
 Style examples:
 {examples}
 
 Write {count} NEW multiple-choice questions for the set "{group}"{f', focused on: {topic}' if topic else ''}.
-Rules: exactly 4 options; the FIRST option must be the correct one (the app shuffles them); distractors plausible and the same type as the answer; only facts you are certain of; the question must not contain its own answer; no duplicates of these existing questions:
+Rules: exactly 4 options; the FIRST option must be the correct one (the app shuffles them); distractors plausible and the same type as the answer; only facts you are certain of; the question must not contain its own answer; no duplicates of these existing questions, and do not reuse any of their answers:
 {avoid}
 
 Reply with ONLY a JSON array, no markdown fences:
 [{{"category":"short topic label","question":"...","options":["correct","wrong","wrong","wrong"]}}]"""
     print(f"Pass 1: writing {count} question(s)...")
     seen = {q["question"].strip().lower() for q in existing}
+    seen_ans = {norm(q["options"][0]) for q in existing}
     items = []
     for it in parse_array(ask_gemini(prompt)):
-        c = clean(it, seen, group)
+        c = clean(it, seen, group, seen_ans)
         if c:
             seen.add(c["question"].lower())
+            seen_ans.add(norm(c["options"][0]))
             items.append(c)
     print(f"Pass 1 produced {len(items)} usable question(s).")
 
     if do_check and items:
-        items, _ = check_all(items, group, topic, avoid, seen)
+        items, _ = check_all(items, group, topic, avoid, examples, seen, seen_ans)
 
     pending, prefix = load(PFILE), re.sub(r"\W+", "", group.lower())[:8] or "gen"
     n = sum(q["id"].startswith(prefix + "-") for q in existing) + 1
