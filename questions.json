@@ -1690,5 +1690,125 @@
    "Tripel",
    "Enkel"
   ]
+ },
+ {
+  "id": "history-017",
+  "group": "History",
+  "category": "History",
+  "question": "Which decisive 1863 Union victory in the American Civil War marked the turning point of the conflict and coincided with the fall of Vicksburg?",
+  "options": [
+   "Battle of Gettysburg",
+   "Battle of Antietam",
+   "Battle of Chancellorsville",
+   "Battle of Bull Run"
+  ]
+ },
+ {
+  "id": "history-018",
+  "group": "History",
+  "category": "History",
+  "question": "What was the name of the massive defensive fortification system built by France along its German border prior to World War II?",
+  "options": [
+   "Maginot Line",
+   "Siegfried Line",
+   "Hindenburg Line",
+   "Atlantic Wall"
+  ]
+ },
+ {
+  "id": "history-019",
+  "group": "History",
+  "category": "History",
+  "question": "Which 490 BCE battle resulted in an Athenian and Plataean victory over invading Persian forces, famously giving rise to the legend of Pheidippides?",
+  "options": [
+   "Battle of Marathon",
+   "Battle of Salamis",
+   "Battle of Thermopylae",
+   "Battle of Plataea"
+  ]
+ },
+ {
+  "id": "history-020",
+  "group": "History",
+  "category": "History",
+  "question": "The 1571 naval engagement where a coalition of Catholic maritime states decisively defeated the fleet of the Ottoman Empire was the Battle of what?",
+  "options": [
+   "Lepanto",
+   "Actium",
+   "Trafalgar",
+   "Cushma"
+  ]
+ },
+ {
+  "id": "history-021",
+  "group": "History",
+  "category": "History",
+  "question": "Which 1315 battle saw a vastly outnumbered Swiss confederation defeat the army of the Habsburg Duke Leopold, marking a significant early use of polearms by infantry?",
+  "options": [
+   "Battle of Morgarten",
+   "Battle of Bannockburn",
+   "Battle of Crécy",
+   "Battle of Agincourt"
+  ]
+ },
+ {
+  "id": "history-022",
+  "group": "History",
+  "category": "History",
+  "question": "Which World War II naval battle, fought in June 1942, is widely considered the turning point of the Pacific Theater, resulting in the loss of four Japanese aircraft carriers?",
+  "options": [
+   "Battle of Midway",
+   "Battle of the Coral Sea",
+   "Battle of Guadalcanal",
+   "Battle of Leyte Gulf"
+  ]
+ },
+ {
+  "id": "history-023",
+  "group": "History",
+  "category": "History",
+  "question": "During the Second Punic War, Hannibal achieved his tactical masterpiece by annihilating a Roman army through a double envelopment at which 216 BCE battle?",
+  "options": [
+   "Battle of Cannae",
+   "Battle of Zama",
+   "Battle of Trebia",
+   "Battle of Lake Trasimene"
+  ]
+ },
+ {
+  "id": "history-024",
+  "group": "History",
+  "category": "History",
+  "question": "Which 1066 battle fought near Hastings ended with the death of King Harold Godwinson and the successful Norman conquest of England?",
+  "options": [
+   "Battle of Hastings",
+   "Battle of Stamford Bridge",
+   "Battle of Bosworth Field",
+   "Battle of Bannockburn"
+  ]
+ },
+ {
+  "id": "history-025",
+  "group": "History",
+  "category": "History",
+  "question": "The surprise counteroffensive launched by Nazi Germany through the Ardennes forest in late 1944 is better known by what name?",
+  "options": [
+   "Battle of the Bulge",
+   "Operation Barbarossa",
+   "Battle of Berlin",
+   "Operation Market Garden"
+  ]
+ },
+ {
+  "id": "history-026",
+  "group": "History",
+  "category": "History",
+  "question": "Which 1815 battle marked the final defeat of French Emperor Napoleon Bonaparte by a coalition led by the Duke of Wellington and Gebhard Leberecht von Blücher?",
+  "options": [
+   "Battle of Waterloo",
+   "Battle of Austerlitz",
+   "Battle of Leipzig",
+   "Battle of Borodino"
+  ]
  }
 ]
