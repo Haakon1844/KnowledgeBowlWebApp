@@ -1258,5 +1258,125 @@
    "Tucson, AZ",
    "Davis, CA"
   ]
+ },
+ {
+  "id": "science-001",
+  "group": "Science",
+  "category": "Chemistry",
+  "question": "What is the chemical symbol for the element tungsten?",
+  "options": [
+   "W",
+   "Tg",
+   "Tn",
+   "Tu"
+  ]
+ },
+ {
+  "id": "science-002",
+  "group": "Science",
+  "category": "Physics",
+  "question": "Which subatomic particle has a positive electric charge?",
+  "options": [
+   "Proton",
+   "Electron",
+   "Neutron",
+   "Photon"
+  ]
+ },
+ {
+  "id": "science-003",
+  "group": "Science",
+  "category": "Chemistry",
+  "question": "Who is credited with formulating the periodic table of elements recognized today?",
+  "options": [
+   "Dmitri Mendeleev",
+   "Antoine Lavoisier",
+   "Marie Curie",
+   "John Dalton"
+  ]
+ },
+ {
+  "id": "science-004",
+  "group": "Science",
+  "category": "Physics",
+  "question": "What is the SI unit of electrical resistance?",
+  "options": [
+   "Ohm",
+   "Volt",
+   "Ampere",
+   "Watt"
+  ]
+ },
+ {
+  "id": "science-005",
+  "group": "Science",
+  "category": "Chemistry",
+  "question": "What is the pH value of a completely neutral aqueous solution at 25 degrees Celsius?",
+  "options": [
+   "7",
+   "0",
+   "14",
+   "1"
+  ]
+ },
+ {
+  "id": "science-006",
+  "group": "Science",
+  "category": "Physics",
+  "question": "According to Einstein's theory of special relativity, what quantity is absolute and remains constant for all observers in a vacuum?",
+  "options": [
+   "Speed of light",
+   "Time",
+   "Length",
+   "Mass"
+  ]
+ },
+ {
+  "id": "science-007",
+  "group": "Science",
+  "category": "Chemistry",
+  "question": "Which noble gas is the densest naturally occurring gas found in Earth's atmosphere?",
+  "options": [
+   "Radon",
+   "Xenon",
+   "Krypton",
+   "Argon"
+  ]
+ },
+ {
+  "id": "science-008",
+  "group": "Science",
+  "category": "Physics",
+  "question": "What fundamental force of nature is responsible for holding the nuclei of atoms together?",
+  "options": [
+   "Strong nuclear force",
+   "Weak nuclear force",
+   "Electromagnetic force",
+   "Gravitational force"
+  ]
+ },
+ {
+  "id": "science-009",
+  "group": "Science",
+  "category": "Chemistry",
+  "question": "What is the common name for the chemical compound sodium bicarbonate?",
+  "options": [
+   "Baking soda",
+   "Table salt",
+   "Slaked lime",
+   "Borax"
+  ]
+ },
+ {
+  "id": "science-010",
+  "group": "Science",
+  "category": "Physics",
+  "question": "Which thermodynamic law states that entropy of an isolated system always increases over time?",
+  "options": [
+   "Second law of thermodynamics",
+   "First law of thermodynamics",
+   "Zeroth law of thermodynamics",
+   "Third law of thermodynamics"
+  ]
  }
 ]
