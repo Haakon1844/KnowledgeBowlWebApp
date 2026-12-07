@@ -10,14 +10,20 @@ Steps:   python generate_questions.py --group Art --count 10      # writes quest
          python generate_questions.py --review                    # read them, correct answer marked with *
          python generate_questions.py --approve                   # merge pending into questions.json
 
-Generated questions can be wrong. Always review before approving.
+Two passes: pass 1 writes the questions. Pass 2 fact-checks each one independently and either keeps it,
+fixes it, or replaces it with a new question. Fixed and replaced questions are checked again (up to
+MAX_ROUNDS times). Anything that still can't be verified is dropped, so you may get fewer than --count.
+Use --no-check to skip pass 2.
+
+Generated questions can still be wrong. Always review before approving.
 Uses only the Python standard library.
 """
 import argparse, json, os, random, re, sys, time, urllib.error, urllib.request
 
-MODEL = os.environ.get("KB_MODEL", "gemini-2.5-flash")   # override with KB_MODEL if Google retires it
+MODEL = os.environ.get("KB_MODEL", "gemini-3.5-flash-lite")   # override with KB_MODEL if Google retires it
 API = "https://generativelanguage.googleapis.com/v1beta/models/{}:generateContent"
 QFILE, PFILE = "questions.json", "questions_pending.json"
+MAX_ROUNDS = 3                                                # fact-check rounds per batch
 
 
 def load(path):
@@ -28,12 +34,12 @@ def save(path, data):
     json.dump(data, open(path, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
 
 
-def ask_gemini(prompt):
+def ask_gemini(prompt, temperature=0.8):
     key = os.environ.get("GEMINI_API_KEY")
     if not key:
         sys.exit("Set GEMINI_API_KEY first (see the top of this file).")
     body = json.dumps({"contents": [{"role": "user", "parts": [{"text": prompt}]}],
-                       "generationConfig": {"responseMimeType": "application/json", "temperature": 0.8}}).encode()
+                       "generationConfig": {"responseMimeType": "application/json", "temperature": temperature}}).encode()
     req = urllib.request.Request(API.format(MODEL), body, {"content-type": "application/json", "x-goog-api-key": key})
     for attempt in range(4):                      # the free tier is rate limited, so back off and retry
         try:
@@ -48,7 +54,98 @@ def ask_gemini(prompt):
             sys.exit(f"Gemini API error {e.code}: {e.read().decode()[:300]}")
 
 
-def generate(group, count, topic):
+def parse_array(text):
+    m = re.search(r"\[.*\]", text, re.S)
+    if not m:
+        return []
+    try:
+        return json.loads(m.group(0))
+    except json.JSONDecodeError:
+        return []
+
+
+def clean(it, seen, fallback_category):
+    """Validate one question dict. Returns a normalized dict, or None if it is unusable or a duplicate."""
+    if not isinstance(it, dict):
+        return None
+    opts = [str(o).strip() for o in it.get("options", [])]
+    q = str(it.get("question", "")).strip()
+    if len(opts) != 4 or len(set(o.lower() for o in opts)) != 4 or not all(opts) or not q or q.lower() in seen:
+        return None
+    return {"category": str(it.get("category") or fallback_category).strip(), "question": q, "options": opts}
+
+
+# ---------- pass 2: fact-check ----------
+def verify(items, group, topic, avoid):
+    """Ask the model to independently check each question. Returns {index: verdict dict}."""
+    listing = "\n\n".join(
+        f"n={i}\nQuestion: {it['question']}\nA) {it['options'][0]}  (claimed correct)\nB) {it['options'][1]}\nC) {it['options'][2]}\nD) {it['options'][3]}"
+        for i, it in enumerate(items))
+    prompt = f"""You are a meticulous fact-checker for U.S. academic Knowledge Bowl written-round questions (set: "{group}"{f', topic: {topic}' if topic else ''}).
+Below are {len(items)} multiple-choice questions. Option A is CLAIMED to be the correct answer. Do not trust that claim.
+
+For each question:
+1. Work out the correct answer yourself from the question alone and put it in "my_answer".
+2. Check all of these: the claimed answer is actually correct; exactly one option is defensible (no other option could reasonably be correct); the question text does not contain or give away the answer; the question is specific and unambiguous; no unverifiable dates, numbers or "first/only/largest" claims you are unsure about; the wrong options are plausible and the same type as the answer.
+3. Give a verdict:
+   - "ok": everything passes.
+   - "fixed": a small edit to the question or options repairs it.
+   - "replace": broken beyond repair. Write a brand-new question for the same set using only facts you are certain of, different from these and from the existing questions below.
+For "fixed" and "replace", return the full corrected question with the correct answer as the FIRST of exactly 4 options. If you are not certain of a fact, do not use it.
+
+Existing questions to avoid duplicating:
+{avoid}
+
+Questions to check:
+{listing}
+
+Reply with ONLY a JSON array, no markdown fences, one object per question:
+[{{"n":0,"my_answer":"...","verdict":"ok|fixed|replace","reason":"short reason if not ok","category":"...","question":"...","options":["correct","wrong","wrong","wrong"]}}]
+Include category, question and options only when the verdict is "fixed" or "replace"."""
+    out = {}
+    for v in parse_array(ask_gemini(prompt, temperature=0.2)):
+        if isinstance(v, dict) and isinstance(v.get("n"), int):
+            out[v["n"]] = v
+    return out
+
+
+def check_all(items, group, topic, avoid, seen):
+    """Run up to MAX_ROUNDS fact-check rounds. Returns (verified items, number dropped)."""
+    final, todo = [], items
+    stats = {"ok": 0, "fixed": 0, "replaced": 0}
+    for rnd in range(1, MAX_ROUNDS + 1):
+        if not todo:
+            break
+        print(f"Pass 2, round {rnd}: checking {len(todo)} question(s)...")
+        verdicts = verify(todo, group, topic, avoid)
+        next_todo = []
+        for i, it in enumerate(todo):
+            v = verdicts.get(i)
+            kind = (v or {}).get("verdict")
+            if kind == "ok":
+                final.append(it)
+                stats["ok"] += 1
+            elif kind in ("fixed", "replace"):
+                seen.discard(it["question"].lower())          # a fixed question may keep its old wording
+                new = clean(v, seen, it["category"])
+                if new:
+                    seen.add(new["question"].lower())
+                    next_todo.append(new)                       # corrected questions get checked again
+                    stats["fixed" if kind == "fixed" else "replaced"] += 1
+                    print(f"  {kind}: {it['question'][:70]}... ({v.get('reason', 'no reason given')})")
+                else:
+                    print(f"  dropped (bad correction): {it['question'][:70]}...")
+            else:
+                next_todo.append(it)                            # no verdict came back, so try it again
+        todo = next_todo
+    if todo:
+        print(f"  {len(todo)} question(s) could not be verified in {MAX_ROUNDS} rounds and were dropped.")
+    print(f"Pass 2 done: {stats['ok']} verified, {stats['fixed']} fixed, {stats['replaced']} replaced.")
+    return final, len(todo)
+
+
+# ---------- pass 1: write ----------
+def generate(group, count, topic, do_check=True):
     existing = load(QFILE) + load(PFILE)
     same = [q for q in existing if q["group"].lower() == group.lower()] or existing
     examples = "\n".join(f"- {q['question']} | correct: {q['options'][0]} | wrong: {'; '.join(q['options'][1:])}"
@@ -60,26 +157,31 @@ Style examples:
 {examples}
 
 Write {count} NEW multiple-choice questions for the set "{group}"{f', focused on: {topic}' if topic else ''}.
-Rules: exactly 4 options; the FIRST option must be the correct one (the app shuffles them); distractors plausible and the same type as the answer; only facts you are certain of; no duplicates of these existing questions:
+Rules: exactly 4 options; the FIRST option must be the correct one (the app shuffles them); distractors plausible and the same type as the answer; only facts you are certain of; the question must not contain its own answer; no duplicates of these existing questions:
 {avoid}
 
 Reply with ONLY a JSON array, no markdown fences:
 [{{"category":"short topic label","question":"...","options":["correct","wrong","wrong","wrong"]}}]"""
-    text = ask_gemini(prompt)
-    items = json.loads(re.search(r"\[.*\]", text, re.S).group(0))
+    print(f"Pass 1: writing {count} question(s)...")
     seen = {q["question"].strip().lower() for q in existing}
+    items = []
+    for it in parse_array(ask_gemini(prompt)):
+        c = clean(it, seen, group)
+        if c:
+            seen.add(c["question"].lower())
+            items.append(c)
+    print(f"Pass 1 produced {len(items)} usable question(s).")
+
+    if do_check and items:
+        items, _ = check_all(items, group, topic, avoid, seen)
+
     pending, prefix = load(PFILE), re.sub(r"\W+", "", group.lower())[:8] or "gen"
     n = sum(q["id"].startswith(prefix + "-") for q in existing) + 1
-    added = 0
-    for it in items:
-        opts = [str(o).strip() for o in it.get("options", [])]
-        q = str(it.get("question", "")).strip()
-        if len(opts) != 4 or len(set(opts)) != 4 or not q or q.lower() in seen:
-            continue
-        pending.append({"id": f"{prefix}-{n:03d}", "group": group, "category": str(it.get("category", group)).strip(), "question": q, "options": opts})
-        seen.add(q.lower()); n += 1; added += 1
+    for c in items:
+        pending.append({"id": f"{prefix}-{n:03d}", "group": group, **c})
+        n += 1
     save(PFILE, pending)
-    print(f"Added {added} question(s) to {PFILE}. Run with --review, then --approve.")
+    print(f"Added {len(items)} question(s) to {PFILE}. Run with --review, then --approve.")
 
 
 def review():
@@ -107,7 +209,8 @@ if __name__ == "__main__":
     p.add_argument("--group", default="Mixed topics (from the practice packet)", help="question set name, e.g. Art, Sports, Science")
     p.add_argument("--count", type=int, default=10)
     p.add_argument("--topic", default="", help="optional focus, e.g. 'Renaissance painters'")
+    p.add_argument("--no-check", action="store_true", help="skip the second fact-checking pass")
     p.add_argument("--review", action="store_true")
     p.add_argument("--approve", action="store_true")
     a = p.parse_args()
-    review() if a.review else approve() if a.approve else generate(a.group, a.count, a.topic)
+    review() if a.review else approve() if a.approve else generate(a.group, a.count, a.topic, not a.no_check)
